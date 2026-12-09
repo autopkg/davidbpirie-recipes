@@ -1,0 +1,64 @@
+Description: |
+  Generic jamf-upload recipe to be used with overrides for repeated
+  manual upload of a Blueprint.
+
+  Intended use is to generate an override from this recipe, then
+  give the override an unique Identifier, rename it, and populate
+  all the required Input variables.
+
+  Computer Group names provided as inputs (e.g. JAMF_GROUP_1_NAME)
+  are converted to IDs (e.g. JAMF_GROUP_1_ID) for use as
+  substitutions in the blueprint.
+
+  Set JAMF_BLUEPRINT_DEPLOY to anything other than "True"
+  (e.g. via override or -k) to upload but not deploy the
+  blueprint.
+
+  jamf-cli (https://concepts.jamf.com/en/concepts/jamf-cli/) must
+  already be installed and configured (e.g. jamf-cli platform setup)
+  for your environment.
+Identifier: com.github.davidbpirie.jamf-upload.genericblueprint
+ParentRecipe: com.github.davidbpirie.jamf-upload.genericcliidreader
+MinimumVersion: 2.9.0
+
+Input:
+  NAME: GenericBlueprint
+  JAMF_BLUEPRINT_DEPLOY: 'True'
+
+Process:
+- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+  Arguments:
+    skip_if: '"False" == "True"'
+    type: pro
+    endpoint: blueprints
+    action: apply
+    confirm: 'true'
+    from_file: '%RECIPE_DIR%/AutoPkgTestingBlueprint.json'
+    output: 'json'
+    select: 'id'
+    output_vars:
+      JAMF_BLUEPRINT_ID: id
+
+- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+  Arguments:
+    skip_if: '"%JAMF_BLUEPRINT_DEPLOY%" != "True"'
+    type: pro
+    endpoint: blueprints
+    action: deploy
+    confirm: ''
+    identifier: '%JAMF_BLUEPRINT_ID%'
+    from_file: ''
+    output: 'json'
+    select: ''
+    output_vars: {}
+
+- Processor: VariableSetter
+  Arguments:
+    skip_if: ''
+    type: ''
+    endpoint: ''
+    action: ''
+    identifier: ''
+    output: ''
+    select: ''
+    output_vars: {}
