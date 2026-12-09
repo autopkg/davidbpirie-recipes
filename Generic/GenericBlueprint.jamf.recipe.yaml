@@ -24,41 +24,46 @@ MinimumVersion: 2.9.0
 Input:
   NAME: GenericBlueprint
   JAMF_BLUEPRINT_DEPLOY: 'True'
+  JAMF_BLUEPRINT_FILE: 'Put_Blueprint_file_path_into_AutoPkg_recipe_override'
 
 Process:
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"False" == "True"'
-    type: pro
-    endpoint: blueprints
-    action: apply
-    confirm: 'true'
-    from_file: '%RECIPE_DIR%/AutoPkgTestingBlueprint.json'
-    output: 'json'
-    select: 'id'
-    output_vars:
-      JAMF_BLUEPRINT_ID: id
+  - Processor: StopProcessingIf
+    Arguments:
+      predicate: JAMF_BLUEPRINT_FILE == 'Put_Blueprint_file_path_into_AutoPkg_recipe_override'
 
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"%JAMF_BLUEPRINT_DEPLOY%" != "True"'
-    type: pro
-    endpoint: blueprints
-    action: deploy
-    confirm: ''
-    identifier: '%JAMF_BLUEPRINT_ID%'
-    from_file: ''
-    output: 'json'
-    select: ''
-    output_vars: {}
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"False" == "True"'
+      type: pro
+      endpoint: blueprints
+      action: apply
+      confirm: 'true'
+      from_file: '%RECIPE_DIR%/AutoPkgTestingBlueprint.json'
+      output: 'json'
+      select: 'id'
+      output_vars:
+        JAMF_BLUEPRINT_ID: id
 
-- Processor: VariableSetter
-  Arguments:
-    skip_if: ''
-    type: ''
-    endpoint: ''
-    action: ''
-    identifier: ''
-    output: ''
-    select: ''
-    output_vars: {}
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"%JAMF_BLUEPRINT_DEPLOY%" != "True"'
+      type: pro
+      endpoint: blueprints
+      action: deploy
+      confirm: ''
+      identifier: '%JAMF_BLUEPRINT_ID%'
+      from_file: '%JAMF_BLUEPRINT_FILE%'
+      output: 'json'
+      select: ''
+      output_vars: {}
+
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      identifier: ''
+      output: ''
+      select: ''
+      output_vars: {}
