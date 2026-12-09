@@ -15,73 +15,117 @@ Input:
   JAMF_GROUP_5_NAME: ''
 
 Process:
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"%JAMF_GROUP_1_NAME%" == ""'
-    type: pro
-    endpoint: platform-device-groups
-    action: get
-    device_name: '%JAMF_GROUP_1_NAME%'
-    output: 'json'
-    select: 'id'
-    output_vars:
-      JAMF_GROUP_1_ID: id
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"%JAMF_GROUP_1_NAME%" == ""'
+      type: pro
+      endpoint: platform-device-groups
+      action: get
+      device_name: '%JAMF_GROUP_1_NAME%'
+      output: 'json'
+      select: 'id'
+      output_vars:
+        JAMF_GROUP_1_ID: id
 
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"%JAMF_GROUP_2_NAME%" == ""'
-    type: pro
-    endpoint: platform-device-groups
-    action: get
-    device_name: '%JAMF_GROUP_2_NAME%'
-    output: 'json'
-    select: 'id'
-    output_vars:
-      JAMF_GROUP_2_ID: id
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      device_name: ''
+      output: ''
+      select: ''
+      output_vars: {}
 
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"%JAMF_GROUP_3_NAME%" == ""'
-    type: pro
-    endpoint: platform-device-groups
-    action: get
-    device_name: '%JAMF_GROUP_3_NAME%'
-    output: 'json'
-    select: 'id'
-    output_vars:
-      JAMF_GROUP_3_ID: id
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"%JAMF_GROUP_2_NAME%" == ""'
+      type: pro
+      endpoint: platform-device-groups
+      action: get
+      device_name: '%JAMF_GROUP_2_NAME%'
+      output: 'json'
+      select: 'id'
+      output_vars:
+        JAMF_GROUP_2_ID: id
 
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"%JAMF_GROUP_4_NAME%" == ""'
-    type: pro
-    endpoint: platform-device-groups
-    action: get
-    device_name: '%JAMF_GROUP_4_NAME%'
-    output: 'json'
-    select: 'id'
-    output_vars:
-      JAMF_GROUP_4_ID: id
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      device_name: ''
+      output: ''
+      select: ''
+      output_vars: {}
 
-- Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
-  Arguments:
-    skip_if: '"%JAMF_GROUP_5_NAME%" == ""'
-    type: pro
-    endpoint: platform-device-groups
-    action: get
-    device_name: '%JAMF_GROUP_5_NAME%'
-    output: 'json'
-    select: 'id'
-    output_vars:
-      JAMF_GROUP_5_ID: id
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"%JAMF_GROUP_3_NAME%" == ""'
+      type: pro
+      endpoint: platform-device-groups
+      action: get
+      device_name: '%JAMF_GROUP_3_NAME%'
+      output: 'json'
+      select: 'id'
+      output_vars:
+        JAMF_GROUP_3_ID: id
 
-- Processor: VariableSetter
-  Arguments:
-    skip_if: ''
-    type: ''
-    endpoint: ''
-    action: ''
-    device_name: ''
-    output: ''
-    select: ''
-    output_vars: {}
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      device_name: ''
+      output: ''
+      select: ''
+      output_vars: {}
+
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"%JAMF_GROUP_4_NAME%" == ""'
+      type: pro
+      endpoint: platform-device-groups
+      action: get
+      device_name: '%JAMF_GROUP_4_NAME%'
+      output: 'json'
+      select: 'id'
+      output_vars:
+        JAMF_GROUP_4_ID: id
+
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      device_name: ''
+      output: ''
+      select: ''
+      output_vars: {}
+
+  - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
+    Arguments:
+      skip_if: '"%JAMF_GROUP_5_NAME%" == ""'
+      type: pro
+      endpoint: platform-device-groups
+      action: get
+      device_name: '%JAMF_GROUP_5_NAME%'
+      output: 'json'
+      select: 'id'
+      output_vars:
+        JAMF_GROUP_5_ID: id
+
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      device_name: ''
+      output: ''
+      select: ''
+      output_vars: {}

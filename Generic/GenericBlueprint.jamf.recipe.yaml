@@ -38,11 +38,23 @@ Process:
       endpoint: blueprints
       action: apply
       confirm: 'true'
-      from_file: '%RECIPE_DIR%/AutoPkgTestingBlueprint.json'
+      from_file: '%JAMF_BLUEPRINT_FILE%'
       output: 'json'
       select: 'id'
       output_vars:
         JAMF_BLUEPRINT_ID: id
+
+  - Processor: VariableSetter
+    Arguments:
+      skip_if: ''
+      type: ''
+      endpoint: ''
+      action: ''
+      confirm: ''
+      from_file: ''
+      output: ''
+      select: ''
+      output_vars: {}
 
   - Processor: com.github.grahampugh.recipes.JamfCLIRunner/JamfCLIRunner
     Arguments:
@@ -50,12 +62,8 @@ Process:
       type: pro
       endpoint: blueprints
       action: deploy
-      confirm: ''
       identifier: '%JAMF_BLUEPRINT_ID%'
-      from_file: '%JAMF_BLUEPRINT_FILE%'
       output: 'json'
-      select: ''
-      output_vars: {}
 
   - Processor: VariableSetter
     Arguments:
@@ -65,5 +73,3 @@ Process:
       action: ''
       identifier: ''
       output: ''
-      select: ''
-      output_vars: {}
