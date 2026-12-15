@@ -1,0 +1,28 @@
+Description: |
+  Downloads the latest version of Loopdown from GitHub as a
+  zip file, then unarchives the app.
+
+Identifier: com.github.davidbpirie.download.Loopdown
+MinimumVersion: 3.0.0
+
+Input:
+  NAME: Loopdown
+  GITHUB_REPO: carlashley/loopdown
+  INCLUDE_PRERELEASES: ''
+
+Process:
+  - Processor: GitHubReleasesInfoProvider
+    Arguments:
+      asset_regex: loopdown.zip
+      github_repo: '%GITHUB_REPO%'
+      include_prereleases: '%INCLUDE_PRERELEASES%'
+
+  - Processor: URLDownloader
+
+  - Processor: EndOfCheckPhase
+
+  - Processor: Unarchiver
+    Arguments:
+      archive_path: '%pathname%'
+      destination_path: '%RECIPE_CACHE_DIR%/unzip'
+      purge_destination: True
