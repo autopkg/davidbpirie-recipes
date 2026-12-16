@@ -1,0 +1,58 @@
+Description: |
+  Downloads the latest version of Loopdown from GitHub as a
+  zip file, unarchives the app, then builds a package installing
+  it into /usr/local/bin.
+
+Identifier: com.github.davidbpirie.pkg.Loopdown
+MinimumVersion: 2.3.0
+ParentRecipe: com.github.davidbpirie.download.Loopdown
+
+Input:
+  NAME: Loopdown
+  PKG_ID: com.github.davidbpirie.pkg.loopdown
+
+Process:
+  - Processor: PkgRootCreator
+    Arguments:
+      pkgdirs:
+        usr: '0755'
+        usr/local: '0755'
+        usr/local/bin: '0755'
+      pkgroot: '%RECIPE_CACHE_DIR%/%NAME%'
+
+  - Processor: Copier
+    Arguments:
+      source_path: '%RECIPE_CACHE_DIR%/unzip/loopdown'
+      destination_path: '%pkgroot%/usr/local/bin/loopdown'
+      overwrite: true
+
+  - Processor: PkgCreator
+    Arguments:
+      pkg_request:
+        chown:
+        - path: usr
+          user: root
+          group: wheel
+          mode: '0755'
+        - path: usr/local
+          user: root
+          group: admin
+          mode: '0755'
+        - path: usr/local/bin
+          user: root
+          group: wheel
+          mode: '0755'
+        - path: usr/local/bin/loopdown
+          user: root
+          group: wheel
+          mode: '0755'
+        id: '%PKG_ID%'
+        options: purge_ds_store
+        pkgname: '%NAME%-%version%'
+        pkgroot: '%RECIPE_CACHE_DIR%/%NAME%'
+        version: '%version%'
+
+  - Processor: PathDeleter
+    Arguments:
+      path_list:
+      - '%RECIPE_CACHE_DIR%/unzip'
