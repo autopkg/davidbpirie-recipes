@@ -1,6 +1,8 @@
 Description: |
-  Downloads the loopdown zip archive and creates a .pkg, then uploads
-  the package to Jamf Pro. The generated pkg is then deleted.
+  Downloads the latest version of Loopdown from GitHub as a
+  zip file, unarchives the app, builds a package installing
+  it into /usr/local/bin, then uploads the package to Jamf Pro.
+  The generated pkg is then deleted.
 
   JSS_URL, API_USERNAME, and API_PASSWORD, and for non-cloud instances
   SMB_URL, SMB_USERNAME and SMB_PASSWORD, are expected to be populated
